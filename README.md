@@ -75,10 +75,9 @@ Run the application:
 ```bash
 streamlit run app.py
 ```
-
-## ⚠️ Limitations
-
-This project is an educational and research prototype. Its predictions and visual explanations are not clinically validated and must not be used as a substitute for professional eye examination or medical diagnosis.
+⚠️ Limitations
+Clinical Validation: The system has not been clinically validated or approved for medical use.
+Generalization: Further testing is needed across different retinal cameras, hospitals, and patient populations.
 
 ## 🔮 Future Scope
 
