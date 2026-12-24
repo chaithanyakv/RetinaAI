@@ -1,0 +1,20 @@
+# Ignore everything by default
+*
+
+# Allow required files
+!.gitignore
+!app.py
+!requirements.txt
+!README.md
+
+# Allow project folders
+!models/
+!models/diabetic_retinopathy_cnn_augmented.keras
+!gradcam/
+!gradcam/*.py
+
+# Ignore dataset and virtual environment
+dataset/
+dr_env/
+__pycache__/
+*.pyc
