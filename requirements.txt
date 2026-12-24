@@ -1,0 +1,6 @@
+streamlit==1.66.0
+tensorflow==2.22.0
+numpy
+opencv-python-headless
+reportlab
+Pillow
