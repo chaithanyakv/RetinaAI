@@ -6,6 +6,7 @@ import numpy as np
 import cv2
 
 from io import BytesIO
+from pathlib import Path
 
 from reportlab.lib.pagesizes import A4
 from reportlab.lib import colors
@@ -79,18 +80,22 @@ div[data-testid="stMetric"] {
 }
 
 /* BUTTONS */
-.stButton button {
-    background: #AFC2D8;
-    color: #0B1424;
-    border: 1px solid #DCE3EC;
-    border-radius: 10px;
-    padding: 11px 24px;
-    font-weight: 700;
+.stButton button,
+.stButton button p,
+.stButton button span {
+    background-color: #AFC2D8 !important;
+    color: #0B1424 !important;
+    border: 1px solid #DCE3EC !important;
+    border-radius: 4px;
+    padding: 4px 4px;
+    font-weight: 400 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
 }
 
 .stButton button:hover {
-    background: #DCE3EC;
-    color: #0B1424;
+    background-color: #DCE3EC !important;
+    color: #0B1424 !important;
 }
 
 /* FILE UPLOADER */
@@ -339,21 +344,39 @@ def create_patient_report():
             Paragraph("4. AI-Generated Explanation", heading_style)
         )
 
-        story.append(
-            Paragraph(
-                f"<b>Retinal Damage:</b> {explanation['damage']}",
-                normal_style
-            )
-        )
+        story.append(Paragraph(
+            f"<b>AI Prediction:</b> {explanation['prediction']}",
+            normal_style
+        ))
 
         story.append(Spacer(1, 8))
 
-        story.append(
-            Paragraph(
-                f"<b>Common Retinal Findings:</b> {explanation['findings']}",
-                normal_style
-            )
-        )
+        story.append(Paragraph(
+            f"<b>Possible Underlying Cause:</b> {explanation['cause']}",
+            normal_style
+        ))
+
+        story.append(Spacer(1, 8))
+
+        story.append(Paragraph(
+            f"<b>Retinal Damage:</b> {explanation['damage']}",
+            normal_style
+        ))
+
+        story.append(Spacer(1, 8))
+
+        story.append(Paragraph(
+            f"<b>Common Retinal Findings:</b> {explanation['findings']}",
+            normal_style
+        ))
+
+        story.append(Spacer(1, 8))
+
+        story.append(Paragraph(
+            f"<b>Grad-CAM Explanation:</b> {explanation['gradcam']}",
+            normal_style
+        ))
+
 
     # ORIGINAL RETINAL IMAGE
     image_bytes = st.session_state.get("retinal_image_bytes")
@@ -732,37 +755,100 @@ st.html("""
     </h2>
 
     <p style="color: #AFC2D8; font-size: 15px;">
-        Upload a retinal fundus image to begin AI-powered
-        diabetic retinopathy classification.
-    </p>
-
-    <p style="
-        color: #8EA4BE;
-        font-size: 13px;
-        font-weight: bold;">
-        SUPPORTED FORMATS: JPG • JPEG • PNG
+        Upload your own retinal fundus image or explore
+        RetinaAI using sample images.
     </p>
 
 </div>
 """)
 
+
+
+st.markdown("**Upload Your Image**")
+st.caption("Choose a retinal image from your device.")
 uploaded_file = st.file_uploader(
-    "Choose a retinal image",
+    "Upload Your Image",
     type=["jpg", "jpeg", "png"],
     help="Upload a retinal fundus image in JPG, JPEG or PNG format.",
     key="retinal_upload"
 )
 
+# ---------------- SAMPLE IMAGE GALLERY ----------------
+
+with st.container(border=True):
+
+    st.markdown("**Try Demo Images**")
+
+    st.caption(
+        "Explore sample retinal images for demonstration."
+    )
+
+    show_samples = st.button(
+    "Try Demo Images",
+    use_container_width=True,
+    type="primary"
+)
+
+st.caption(
+    "Demo images are for testing and educational demonstration, "
+    "not real patient records."
+)
+
+if show_samples:
+    st.session_state["show_samples"] = True
+
+if st.session_state.get("show_samples", False):
+
+    st.markdown("**Select a sample retinal image**")
+
+demo_folder = Path("demo_images")
+
+demo_files = sorted(
+    list(demo_folder.glob("*.jpg")) +
+    list(demo_folder.glob("*.jpeg")) +
+    list(demo_folder.glob("*.png"))
+)
+
+if "selected_demo" not in st.session_state:
+    st.session_state["selected_demo"] = None
+
+if demo_files and st.session_state.get("show_samples", False):
+
+    columns = st.columns(3)
+
+    for i, demo_file in enumerate(demo_files):
+
+        with columns[i % 3]:
+
+            
+
+            if st.button(
+                "Select Image",
+                key=f"demo_{i}",
+                use_container_width=True
+            ):
+                st.session_state["selected_demo"] = demo_file.name
+                st.rerun()
 
 
-if uploaded_file is not None:
 
-        
-    image_bytes = uploaded_file.getvalue()
+selected_demo = st.session_state.get("selected_demo")
+
+if uploaded_file is not None or selected_demo is not None:
+
+    # Get image from sample gallery or file uploader
+    if uploaded_file is not None:
+        image_bytes = uploaded_file.getvalue()
+        image_name = uploaded_file.name
+
+    else:
+        demo_path = demo_folder / selected_demo
+        image_bytes = demo_path.read_bytes()
+        image_name = selected_demo
 
     # Preserve original image for the PDF report
     st.session_state["retinal_image_bytes"] = image_bytes
-    st.session_state["retinal_image_name"] = uploaded_file.name
+    st.session_state["retinal_image_name"] = image_name
 
 
 
@@ -811,7 +897,7 @@ if uploaded_file is not None:
                 use_container_width=True
             )
 
-            st.caption(f"File: {uploaded_file.name}")
+            st.caption(f"File: {image_name}")
 
             st.markdown("</div>", unsafe_allow_html=True)
 
@@ -1074,10 +1160,30 @@ if uploaded_file is not None:
                 }
             }
 
+            
             explanation = stage_explanations[predicted_class]
 
-            # Save explanation for the PDF report
-            st.session_state["dr_explanation"] = explanation.copy()
+            # Save complete AI explanation for the PDF report
+            complete_explanation = {
+                "prediction": class_names[predicted_class],
+                "cause": (
+                    "Diabetic retinopathy is associated with prolonged high blood "
+                    "sugar levels. Over time, high blood sugar can damage the tiny "
+                    "blood vessels that supply the retina. This may cause vessel "
+                    "leakage, blockage and reduced oxygen supply to retinal tissue."
+                ),
+                "damage": explanation["damage"],
+                "findings": explanation["findings"],
+                "gradcam": (
+                    "The Grad-CAM analysis highlights the retinal regions that "
+                    "contributed most strongly to the AI model's classification. "
+                    "These highlighted areas help visualize which image features "
+                    "influenced the prediction."
+                )
+            }
+
+            st.session_state["dr_explanation"] = complete_explanation.copy()
+
 
 
             st.markdown("#### 1. AI Prediction")
@@ -1221,12 +1327,14 @@ image_saved = (
 
 
 
+
 report_ready = (
     patient_saved
     and awareness_saved
     and prediction_saved
     and image_saved
 )
+
 
 
 if report_ready:
@@ -1238,11 +1346,11 @@ if report_ready:
         data=pdf_data,
         file_name="RetinaAI_Patient_Examination_Report.pdf",
         mime="application/pdf",
-        use_container_width=True
+        use_container_width=True,
+        key="final_patient_report_download"
     )
 
 else:
-
     st.info(
         "Complete Patient Information, Vision Health Awareness "
         "and Retinal Image Analysis before downloading the report."
