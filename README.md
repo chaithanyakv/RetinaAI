@@ -1,92 +1,158 @@
 # 👁️ RetinaAI – Intelligent Retinal Analysis
 
-**See Clearly. Understand Better.**
+### See Clearly. Understand Better.
 
-RetinaAI is an AI-powered diabetic retinopathy analysis project designed to classify retinal fundus images into five stages of diabetic retinopathy and provide visual explanations using Grad-CAM.
+**RetinaAI** is an AI-powered diabetic retinopathy analysis project that uses deep learning to classify retinal fundus images into five stages of diabetic retinopathy and provide visual explanations through Grad-CAM.
 
-## 🎯 Project Overview
+🔗 **Live Application:** https://retinaai-chaithanya.streamlit.app/
 
-Diabetic retinopathy is an eye complication associated with diabetes that can lead to vision loss if not detected and managed appropriately.
+## 🎯 Problem Statement
 
-RetinaAI explores how deep learning can support retinal image analysis by providing automated classification and visual explanations.
+Diabetic retinopathy is a diabetes-related eye complication that can lead to vision impairment and blindness if not detected and managed appropriately.
+
+RetinaAI explores how artificial intelligence and deep learning can support retinal image analysis through automated classification, explainable visual outputs and patient-oriented reporting.
+
+## 💡 Project Objectives
+
+- Develop an AI-based retinal image classification system.
+- Identify five stages of diabetic retinopathy.
+- Provide visual explanations using Grad-CAM.
+- Support patient information management.
+- Promote awareness of diabetic eye health.
+- Generate downloadable patient examination reports.
 
 ## ✨ Key Features
 
-- Upload retinal fundus images.
-- AI-based classification into five DR stages.
-- Display model output scores.
-- Grad-CAM heatmap visualization.
-- Patient information form.
-- Vision loss awareness section.
-- Downloadable PDF report.
+### 1. Retinal Image Analysis
+- Upload retinal fundus images for AI-based analysis.
+- If you don't have a retinal image to upload, explore the application using the available sample retinal images.
+- Classify retinal images into five diabetic retinopathy stages.
+- Display prediction results and model output scores.
 
-## 🧠 DR Classification
+### 2. Explainable AI
+- Generate Grad-CAM heatmaps to visualize important regions of retinal images.
+- Provide visual explanations of the model's predictions.
+- Display AI-generated analysis explanations.
 
-1. No DR
-2. Mild DR
-3. Moderate DR
-4. Severe DR
-5. Proliferative DR
+### 3. Patient Management
+- Collect and save patient information.
+- Provide a vision health awareness questionnaire.
+- Maintain patient examination information for report generation.
 
-## 🛠️ Technologies Used
+### 4. Reporting
+- Generate a complete patient examination report in PDF format.
+- Include patient information and vision health responses.
+- Include retinal AI analysis results and relevant retinal images.
 
-- Python
-- Streamlit
-- TensorFlow / Keras
-- NumPy
-- OpenCV
-- Matplotlib
-- Grad-CAM
-- ReportLab
+## 🧠 Diabetic Retinopathy Classification
+
+The system classifies retinal images into five categories:
+
+| Class | Stage 
+| 0 | No DR 
+| 1 | Mild DR 
+| 2 | Moderate DR 
+| 3 | Severe DR 
+| 4 | Proliferative DR 
 
 ## ⚙️ Project Workflow
 
-1. Upload a retinal fundus image.
-2. Preprocess the image.
-3. Pass it to the trained CNN model.
-4. Generate a DR classification.
+1. Upload a retinal fundus image or select a demo image to explore the project.
+2. Preprocess the retinal image.
+3. Perform AI-based inference using the trained deep learning model.
+4. Generate the predicted DR classification.
 5. Display model output scores.
-6. Generate a Grad-CAM visualization.
-7. Provide an AI-generated explanation and downloadable report.
+6. Generate Grad-CAM visualizations.
+7. Generate an AI-based explanation.
+8. Prepare and download the patient examination PDF report.
+
+## 🛠️ Technologies Used
+
+- **Programming:** Python
+- **Frontend:** Streamlit
+- **Deep Learning:** TensorFlow and Keras
+- **Image Processing:** OpenCV
+- **Numerical Computing:** NumPy
+- **Visualization:** Matplotlib
+- **Explainable AI:** Grad-CAM
+- **PDF Generation:** ReportLab
+
+## 📂 Project Structure
+
+```text
+RetinaAI/
+│
+├── app.py
+├── requirements.txt
+│
+├── demo_images/
+│   └── Sample retinal images
+│
+├── models/
+│   └── Trained model files
+│
+├── gradcam/
+│   └── Grad-CAM implementation
+│
+└── README.md
+```
 
 ## 📊 Dataset
 
-The model was trained using the APTOS 2019 Blindness Detection dataset.
+The project uses the **APTOS 2019 Blindness Detection Dataset** for diabetic retinopathy classification.
 
-The training dataset is not included in this repository.
+The original training dataset is not included in this repository.
 
 ## 🚀 Run Locally
 
-Clone the repository:
+**1. Clone the repository**
 
 ```bash
 git clone https://github.com/chaithanyakv/RetinaAI.git
+```
+
+**2. Navigate to the project directory**
+
+```bash
 cd RetinaAI
 ```
 
-Install dependencies:
+**3. Install dependencies**
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Run the application:
+**4. Run the Streamlit application**
 
 ```bash
 streamlit run app.py
 ```
-⚠️ Limitations
-Clinical Validation: The system has not been clinically validated or approved for medical use.
-Generalization: Further testing is needed across different retinal cameras, hospitals, and patient populations.
+
+## ⚠️ Limitations
+
+- This project is a research and educational prototype.
+- It has not been clinically validated or approved for medical use.
+- Model performance and generalization require further evaluation across diverse datasets and imaging devices.
+- AI-generated results should not replace professional ophthalmological examination.
 
 ## 🔮 Future Scope
 
-- Improve model performance and generalization.
-- Validate using diverse retinal datasets.
-- Explore additional retinal conditions.
-- Improve accessibility and multilingual support.
-- Further develop clinical workflow integration.
+- Improve classification performance and model generalization.
+- Explore diabetic macular edema detection.
+- Support additional retinal imaging formats.
+- Introduce multilingual patient support.
+- Improve accessibility features.
+- Explore integration with electronic health records.
+
+## 👩‍💻 Project Information
+
+**Project:** RetinaAI – Intelligent Retinal Analysis
+
+**Domain:** Artificial Intelligence, Deep Learning and Healthcare
+
+**Developed as:** Data Science and Engineering Academic Project
 
 ---
 
-**Developed as an AI and Data Science engineering project.**
+⭐ Thank you for visiting RetinaAI!
