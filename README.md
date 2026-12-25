@@ -57,14 +57,14 @@ The system classifies retinal images into five categories:
 
 ## ⚙️ Project Workflow
 
-1. Upload a retinal fundus image or select a demo image to explore the project.
-2. Preprocess the retinal image.
-3. Perform AI-based inference using the trained deep learning model.
-4. Generate the predicted DR classification.
-5. Display model output scores.
-6. Generate Grad-CAM visualizations.
-7. Generate an AI-based explanation.
-8. Prepare and download the patient examination PDF report.
+1. Patient Information: Enter and save patient details.
+2. Vision Health Awareness: Complete the vision health questionnaire.
+3. Image Selection: Upload a retinal fundus image or choose a sample image if no personal image is available.
+4. Image Preprocessing: Prepare the retinal image for AI analysis.
+5. AI Prediction: Classify the image into one of five diabetic retinopathy stages.
+6. Explainable AI: Generate Grad-CAM visualizations to highlight important image regions.
+7. AI Explanation: Display an explanation of the prediction.
+8. PDF Report: Generate and download the complete patient examination report.
 
 ## 🛠️ Technologies Used
 
